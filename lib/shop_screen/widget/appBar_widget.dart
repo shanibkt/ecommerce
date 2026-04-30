@@ -3,8 +3,14 @@ import 'package:flutter/material.dart';
 
 class AppbarWidget extends StatelessWidget implements PreferredSizeWidget {
   final String text;
-
-  const AppbarWidget({super.key, required this.text});
+  final IconData icon;
+  final VoidCallback? onSearch;
+  const AppbarWidget({
+    super.key,
+    required this.text,
+    required this.icon,
+    this.onSearch,
+  });
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -14,7 +20,7 @@ class AppbarWidget extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       elevation: 0,
       leading: InkWell(
-        child: Icon(Icons.arrow_back_ios, color: Colors.black),
+        child: Icon(Icons.arrow_back, color: Colors.black),
         onTap: () {
           Navigator.pushAndRemoveUntil(
             context,
@@ -29,7 +35,10 @@ class AppbarWidget extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         Padding(
           padding: const EdgeInsets.only(right: 10.0),
-          child: Icon(Icons.search_rounded, color: Colors.black, size: 28),
+          child: InkWell(
+            child: Icon(icon, color: Colors.black, size: 28),
+            onTap: onSearch,
+          ),
         ),
       ],
     );

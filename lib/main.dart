@@ -1,8 +1,6 @@
-import 'package:ecommerce/auth/auth_screens/signup_screen.dart';
 import 'package:ecommerce/auth/bloc/auth_bloc.dart';
 import 'package:ecommerce/bottum_navigation/bottom_navigation_screen.dart';
 import 'package:ecommerce/firebase_options.dart';
-import 'package:ecommerce/home_screen/home_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

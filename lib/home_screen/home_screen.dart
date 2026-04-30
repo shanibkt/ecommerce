@@ -1,12 +1,10 @@
 import 'dart:async';
-
+import 'package:ecommerce/home_screen/service/local_datas.dart';
 import 'package:ecommerce/home_screen/widgets/banner/pageview_builder_widget.dart';
 import 'package:ecommerce/home_screen/widgets/banner/service/image_calling.dart';
 import 'package:ecommerce/home_screen/widgets/header_section/header_widget.dart';
 import 'package:ecommerce/home_screen/widgets/product_card/product_card_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -67,18 +65,24 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   SizedBox(height: 10),
                   SizedBox(
-                    height: 280, // 👈 important (height of card)
+                    height: 290, // 👈 important (height of card)
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      itemCount: 6,
+                      itemCount: LocalDatas.products.length,
                       itemBuilder: (context, index) {
+                        final product = LocalDatas.products[index];
                         return Padding(
                           padding: const EdgeInsets.only(right: 10),
                           child: SizedBox(
                             width: 160, // 👈 width of each card
-                            child: const ProductCard(
+                            child: ProductCard(
                               discount: '-20%',
                               badgeColor: Colors.red,
+                              name: product["name"],
+                              type: product["type"],
+                              price: product["price"],
+                              image: product["image"],
+                              rating: product["rating"],
                             ),
                           ),
                         );
@@ -105,18 +109,24 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   SizedBox(height: 10),
                   SizedBox(
-                    height: 280, // 👈 important (height of card)
+                    height: 290, // 👈 important (height of card)
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      itemCount: 6,
+                      itemCount: LocalDatas.products.length,
                       itemBuilder: (context, index) {
+                        final product = LocalDatas.products[index];
                         return Padding(
                           padding: const EdgeInsets.only(right: 10),
                           child: SizedBox(
                             width: 160, // 👈 width of each card
-                            child: const ProductCard(
+                            child: ProductCard(
                               discount: 'NEW',
                               badgeColor: Colors.black,
+                              name: product["name"],
+                              type: product["type"],
+                              price: product["price"],
+                              image: product["image"],
+                              rating: product["rating"],
                             ),
                           ),
                         );

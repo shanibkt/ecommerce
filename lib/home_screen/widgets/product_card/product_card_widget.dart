@@ -3,10 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
 class ProductCard extends StatelessWidget {
+  final String name;
+  final String type;
+  final double price;
+  final String image;
+  final double rating;
+
   final String discount;
   final Color badgeColor;
+
   const ProductCard({
     super.key,
+    required this.name,
+    required this.type,
+    required this.price,
+    required this.image,
+    required this.rating,
     required this.discount,
     required this.badgeColor,
   });
@@ -16,11 +28,10 @@ class ProductCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Image + Favorite
         Stack(
           children: [
-            Image.asset(
-              "assets/images/home_screen/Evening_dresss.png",
+            Image.network(
+              image, // ✅ dynamic
               height: 180,
               width: double.infinity,
               fit: BoxFit.cover,
@@ -53,37 +64,37 @@ class ProductCard extends StatelessWidget {
         Row(
           children: [
             RatingBarIndicator(
-              rating: 4.5,
+              rating: rating, // ✅ dynamic
               itemCount: 5,
               itemSize: 14,
               itemBuilder: (_, __) =>
                   const Icon(Icons.star, color: Colors.amber),
             ),
             const SizedBox(width: 4),
-            const Text("(10)", style: TextStyle(fontSize: 11)),
+            Text("(10)", style: TextStyle(fontSize: 11)),
           ],
         ),
 
         const SizedBox(height: 4),
 
-        const Text(
-          "Dorothy Perkins",
+        Text(
+          type, // ✅ dynamic (brand/type)
           style: TextStyle(fontSize: 12, color: Colors.grey),
         ),
 
-        const Text("Evening Dress"),
+        Text(name), // ✅ dynamic
 
         Row(
-          children: const [
+          children: [
             Text(
-              "15\$",
+              "${price + 3}\$", // fake old price
               style: TextStyle(
                 decoration: TextDecoration.lineThrough,
                 color: Colors.grey,
               ),
             ),
             SizedBox(width: 5),
-            Text("12\$", style: TextStyle(color: Colors.red)),
+            Text("$price\$", style: TextStyle(color: Colors.red)),
           ],
         ),
       ],
