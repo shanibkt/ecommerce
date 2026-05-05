@@ -5,7 +5,7 @@ import 'package:ecommerce/auth/bloc/auth_bloc.dart';
 import 'package:ecommerce/auth/widgets/login_button_widget.dart';
 import 'package:ecommerce/auth/widgets/social_button_widget.dart';
 import 'package:ecommerce/auth/widgets/textfeild_widget.dart';
-import 'package:ecommerce/home_screen/home_screen.dart';
+import 'package:ecommerce/home_screen/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';

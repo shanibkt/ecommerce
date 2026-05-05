@@ -40,6 +40,9 @@ dependencies:
   flutter_bloc: ^9.1.1
   google_fonts: ^8.1.0
   flutter_rating_bar: ^4.0.1
+  flutter_credit_card: ^4.1.0
+  image_picker: ^1.2.2
+  cloud_firestore: ^6.3.0
 
 dev_dependencies:
   flutter_test:
@@ -67,6 +70,7 @@ flutter:
   assets:
     - assets/icons/
     - assets/images/home_screen/
+    - assets/images/
 
   #   - images/a_dot_ham.jpeg
 

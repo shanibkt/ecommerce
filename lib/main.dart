@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
           textTheme: GoogleFonts.poppinsTextTheme(),
           useMaterial3: false,
           appBarTheme: AppBarTheme(backgroundColor: Colors.white),
-          scaffoldBackgroundColor: Colors.white,
+          scaffoldBackgroundColor: Color(0XffF9F9F9),
           // colorScheme: .fromSeed(seedColor: Colors.deepPurple)
         ),
         home: BottomNavigationScreen(),

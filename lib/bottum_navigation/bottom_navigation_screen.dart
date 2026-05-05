@@ -1,7 +1,7 @@
-import 'package:ecommerce/bag_screen/bag_screen.dart';
-import 'package:ecommerce/favorites_screen/favorites_screen.dart';
-import 'package:ecommerce/home_screen/home_screen.dart';
-import 'package:ecommerce/profile_screen/profile_screen.dart';
+import 'package:ecommerce/bag_screen/screens/bag_screen.dart';
+import 'package:ecommerce/favorites_screen/screens/favorites_screen.dart';
+import 'package:ecommerce/home_screen/screens/home_screen.dart';
+import 'package:ecommerce/profile_screen/screens/profile_screen.dart';
 import 'package:ecommerce/shop_screen/screens/shop_screen.dart';
 import 'package:flutter/material.dart';
 

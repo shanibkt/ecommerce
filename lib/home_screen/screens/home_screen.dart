@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:ecommerce/home_screen/screens/product_detail_screen.dart';
 import 'package:ecommerce/home_screen/service/local_datas.dart';
 import 'package:ecommerce/home_screen/widgets/banner/pageview_builder_widget.dart';
 import 'package:ecommerce/home_screen/widgets/banner/service/image_calling.dart';
@@ -75,14 +76,30 @@ class _HomeScreenState extends State<HomeScreen> {
                           padding: const EdgeInsets.only(right: 10),
                           child: SizedBox(
                             width: 160, // 👈 width of each card
-                            child: ProductCard(
-                              discount: '-20%',
-                              badgeColor: Colors.red,
-                              name: product["name"],
-                              type: product["type"],
-                              price: product["price"],
-                              image: product["image"],
-                              rating: product["rating"],
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => ProductDetailScreen(
+                                      image: product["image"],
+                                      title: product["name"],
+                                      subtitle: product["type"],
+                                      price: product["price"],
+                                      rating: product["rating"],
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: ProductCard(
+                                discount: '-20%',
+                                badgeColor: Colors.red,
+                                name: product["name"],
+                                type: product["type"],
+                                price: product["price"],
+                                image: product["image"],
+                                rating: product["rating"],
+                              ),
                             ),
                           ),
                         );
